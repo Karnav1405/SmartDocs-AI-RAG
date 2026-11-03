@@ -1,0 +1,24 @@
+# Virtual Environment
+.venv/
+venv/
+ENV/
+
+# Python cache
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+
+# Vector DB storage & Chroma
+chroma_db/
+*.sqlite3
+
+# Uploaded documents / temp files
+data/*.pdf
+!data/sample.pdf
+
+# Environment variables
+.env
+
+# Streamlit run cache
+.streamlit/

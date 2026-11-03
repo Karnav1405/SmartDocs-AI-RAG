@@ -1,0 +1,58 @@
+{
+  "top_k": 3,
+  "hit_rate_pct": 100.0,
+  "mrr": 1.0,
+  "avg_latency_ms": 15.416759999789065,
+  "detailed_results": [
+    {
+      "id": "q1",
+      "question": "What GPU hardware was used and what was the VRAM consumption?",
+      "retrieved_pages": [
+        3,
+        2,
+        1
+      ],
+      "latency_ms": 20.281000000977656
+    },
+    {
+      "id": "q2",
+      "question": "Which embedding model was used and what is the dimensionality of vectors?",
+      "retrieved_pages": [
+        2,
+        1,
+        3
+      ],
+      "latency_ms": 14.632500000516302
+    },
+    {
+      "id": "q3",
+      "question": "What chunk size and overlap parameters were used during document ingestion?",
+      "retrieved_pages": [
+        2,
+        3,
+        1
+      ],
+      "latency_ms": 13.502699999662582
+    },
+    {
+      "id": "q4",
+      "question": "What was the average query vector search latency reported in experimental results?",
+      "retrieved_pages": [
+        3,
+        1,
+        2
+      ],
+      "latency_ms": 14.866399998936686
+    },
+    {
+      "id": "q5_negative",
+      "question": "What quantum gate circuit was synthesized for nuclear simulation?",
+      "retrieved_pages": [
+        3,
+        2,
+        1
+      ],
+      "latency_ms": 13.801199998852098
+    }
+  ]
+}
