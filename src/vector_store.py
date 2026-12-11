@@ -7,6 +7,8 @@ with metadata filtering and score tracking.
 import os
 from typing import List, Tuple, Optional
 import torch
+import chromadb
+from chromadb.config import Settings
 from langchain_core.documents import Document
 from langchain_huggingface import HuggingFaceEmbeddings
 from langchain_chroma import Chroma
@@ -48,12 +50,19 @@ class VectorStoreManager:
         self._initialize_store()
 
     def _initialize_store(self):
-        """Initializes or opens an existing Chroma database."""
+        """Initializes or opens an existing Chroma database with explicit client."""
         os.makedirs(self.persist_directory, exist_ok=True)
+
+        # Explicit persistent client to bypass langchain-chroma version race conditions on Windows
+        persistent_client = chromadb.PersistentClient(
+            path=self.persist_directory,
+            settings=Settings(anonymized_telemetry=False)
+        )
+
         self._vector_store = Chroma(
+            client=persistent_client,
             collection_name=self.collection_name,
-            embedding_function=self.embedding_function,
-            persist_directory=self.persist_directory
+            embedding_function=self.embedding_function
         )
 
     def add_documents(self, documents: List[Document]) -> int:
