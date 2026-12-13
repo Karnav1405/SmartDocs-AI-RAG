@@ -107,6 +107,22 @@ class VectorStoreManager:
         """Returns the number of indexed documents in the collection."""
         return self._vector_store._collection.count()
 
+    def list_sources(self) -> List[str]:
+        """Returns the distinct source filenames currently indexed in the collection."""
+        res = self._vector_store._collection.get(include=["metadatas"])
+        return sorted({m.get("source") for m in res.get("metadatas", []) if m and m.get("source")})
+
+    def delete_document(self, source_filename: str) -> int:
+        """Removes every chunk belonging to the given source document.
+
+        Returns the number of chunks actually removed.
+        """
+        res = self._vector_store._collection.get(where={"source": source_filename})
+        ids = res["ids"]
+        if ids:
+            self._vector_store._collection.delete(ids=ids)
+        return len(ids)
+
 
 if __name__ == "__main__":
     print("VectorStoreManager module ready.")
