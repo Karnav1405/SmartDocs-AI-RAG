@@ -14,7 +14,7 @@
 ---
 
 ## 📌 Abstract
-**SmartDocs AI** is an end-to-end, privacy-preserving document intelligence application designed for academic researchers, students, and engineers. The system parses multi-page PDF documents (research papers, reports, notes), generates dense semantic embeddings, indexes them into a persistent local vector database (**ChromaDB**), and leverages a local Large Language Model (**Qwen 2.5 3B / Llama 3.2 3B**) via **Ollama** to synthesize answers grounded strictly in retrieved evidence.
+**SmartDocs AI** is an end-to-end, privacy-preserving document intelligence application designed for academic researchers, students, and engineers. The system parses multi-page PDF documents (research papers, reports, notes), generates dense semantic embeddings, indexes them into a persistent local vector database (**ChromaDB**), and leverages a local Large Language Model (**Llama 3 / Qwen 2.5 3B+**) via **Ollama** to synthesize answers grounded strictly in retrieved evidence.
 
 Crucially, every answer is attributed with **exact document name and page number citations**, preventing hallucinations and making research synthesis verifiable.
 
@@ -54,12 +54,13 @@ Crucially, every answer is attributed with **exact document name and page number
 
 ## ✨ Key Features
 1. **Verifiable Page Citations**: Every claim is cited with `[Source: document.pdf, Page: N]`.
-2. **Hallucination Prevention**: Explicit prompt instructions direct the model to state *"I cannot find sufficient evidence"* rather than fabricate facts.
-3. **Multi-Document Support**: Ingest multiple research papers simultaneously.
-4. **Paper Summarization**: Automated extraction of objectives, methodology, key findings, and conclusions.
-5. **Cross-Paper Comparison**: Side-by-side comparative analysis of two research papers.
-6. **Vector DB Inspector**: Real-time examination of raw chunk embeddings, metadata, and cosine distance scores.
-7. **100% Free & Local (₹0 Cost)**: Zero external API keys (no OpenAI / Anthropic credits needed). Runs entirely offline on your GPU.
+2. **Real-Time Streaming**: Token-by-token live streaming responses with automatic connection-drop fallback.
+3. **Premium Dark SaaS Workspace**: Three-column split interface featuring document management, chat, and an interactive evidence inspector.
+4. **Multi-Document Support & Per-Document Deletion**: Ingest and manage multiple research papers simultaneously.
+5. **Paper Summarization**: Automated extraction of objectives, methodology, key findings, and conclusions.
+6. **Cross-Paper Comparison**: Side-by-side comparative analysis of multiple research papers.
+7. **Vector DB Inspector**: Real-time examination of raw chunk embeddings, metadata, and cosine similarity score tiers.
+8. **100% Free & Local (₹0 Cost)**: Zero external API keys needed. Runs entirely offline on consumer GPUs.
 
 ---
 
